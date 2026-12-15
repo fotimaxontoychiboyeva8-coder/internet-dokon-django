@@ -1,0 +1,8 @@
+{% extends "shop/base.html" %}
+{% block content %}
+<h1>Buyurtma №{{ order.pk }}</h1>
+{% with o=order %}{% include "shop/_order.html" %}{% endwith %}
+<div class="wrap"><table><tr><th>Mahsulot</th><th>Narx</th><th>Soni</th><th>Summa</th></tr>
+{% for it in order.items.all %}<tr><td>{{ it.product.name }}</td><td>{{ it.unit_price|floatformat:"0g" }}</td><td>{{ it.quantity }}</td><td>{{ it.subtotal|floatformat:"0g" }}</td></tr>{% endfor %}</table></div>
+<p><a href="{% url 'orders' %}">← Barcha buyurtmalar</a></p>
+{% endblock %}

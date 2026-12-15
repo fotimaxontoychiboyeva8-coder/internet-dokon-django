@@ -1,0 +1,5 @@
+{% extends "shop/base.html" %}
+{% block content %}
+<h1>Ro‘yxatdan o‘tish</h1>
+<form class="panel form" method="post" style="max-width:420px">{% csrf_token %}{{ form.as_p }}<button class="btn">Ro‘yxatdan o‘tish</button></form>
+{% endblock %}

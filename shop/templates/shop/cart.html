@@ -1,0 +1,18 @@
+{% extends "shop/base.html" %}
+{% block content %}
+<h1>Savatcha</h1>
+{% if items %}
+<div class="wrap"><table>
+  <tr><th>Mahsulot</th><th>Narx</th><th>Soni</th><th>Summa</th><th></th></tr>
+  {% for i in items %}<tr>
+    <td>{{ i.product.emoji }} {{ i.product.name }}</td><td>{{ i.product.price|floatformat:"0g" }}</td>
+    <td><form method="post" action="{% url 'cart_update' i.product.pk %}" style="display:flex;gap:6px">{% csrf_token %}
+      <input type="number" name="quantity" min="1" max="{{ i.product.stock }}" value="{{ i.quantity }}" style="width:80px" aria-label="Soni"><button class="btn sec">OK</button></form></td>
+    <td>{{ i.subtotal|floatformat:"0g" }}</td>
+    <td><form method="post" action="{% url 'cart_remove' i.product.pk %}">{% csrf_token %}<button class="btn del">Olib tashlash</button></form></td>
+  </tr>{% endfor %}
+</table></div>
+<div class="total">Jami: {{ total|floatformat:"0g" }} so‘m</div>
+<div style="text-align:right"><a class="btn" href="{% url 'checkout' %}">Buyurtma berishga o‘tish</a></div>
+{% else %}<div class="empty">Savatchangiz bo‘sh. <a href="{% url 'catalog' %}">Katalogga o‘tish</a></div>{% endif %}
+{% endblock %}

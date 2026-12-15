@@ -1,0 +1,10 @@
+{% extends "shop/base.html" %}
+{% block content %}
+<h1>Buyurtmani rasmiylashtirish</h1>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+  <form class="panel form" method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Buyurtma berish</button></form>
+  <div class="panel"><b>Buyurtma tarkibi</b>
+    <ul>{% for i in items %}<li>{{ i.product.name }} — {{ i.quantity }} × {{ i.product.price|floatformat:"0g" }}</li>{% endfor %}</ul>
+    <div class="total" style="text-align:left">Jami: {{ total|floatformat:"0g" }} so‘m</div></div>
+</div>
+{% endblock %}

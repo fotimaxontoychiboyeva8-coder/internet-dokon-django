@@ -1,0 +1,25 @@
+{% extends "shop/base.html" %}
+{% block content %}
+<h1>Mahsulotlar katalogi</h1>
+<form class="tools" method="get">
+  <input type="search" name="q" value="{{ f.q }}" placeholder="Mahsulot nomi bo‘yicha qidirish…" aria-label="Qidiruv">
+  <select name="category" aria-label="Turkum"><option value="">Barcha turkumlar</option>
+    {% for c in categories %}<option value="{{ c.pk }}" {% if f.category == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select>
+  <input type="number" min="0" name="min" value="{{ f.min }}" placeholder="Narx dan" aria-label="Minimal narx">
+  <input type="number" min="0" name="max" value="{{ f.max }}" placeholder="Narx gacha" aria-label="Maksimal narx">
+  <select name="sort" aria-label="Saralash">
+    <option value="">Yangilari</option>
+    <option value="asc" {% if f.sort == "asc" %}selected{% endif %}>Narx: arzonidan</option>
+    <option value="desc" {% if f.sort == "desc" %}selected{% endif %}>Narx: qimmatidan</option></select>
+  <button class="btn">Qidirish</button>
+</form>
+<div class="grid">
+  {% for p in page %}{% include "shop/_card.html" %}{% empty %}<div class="empty" style="grid-column:1/-1">Hech narsa topilmadi.</div>{% endfor %}
+</div>
+{% if page.has_other_pages %}
+<div class="pager">
+  {% if page.has_previous %}<a class="btn sec" href="?{{ qs }}&page={{ page.previous_page_number }}">← Oldingi</a>{% endif %}
+  <span>{{ page.number }} / {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a class="btn sec" href="?{{ qs }}&page={{ page.next_page_number }}">Keyingi →</a>{% endif %}
+</div>{% endif %}
+{% endblock %}

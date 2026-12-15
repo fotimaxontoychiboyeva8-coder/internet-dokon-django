@@ -1,0 +1,9 @@
+<div class="card">
+  <a href="{% url 'product' p.pk %}" class="pic" style="text-decoration:none">{% if p.image %}<img src="{{ p.image.url }}" alt="{{ p.name }}">{% else %}{{ p.emoji }}{% endif %}</a>
+  <div class="cat">{{ p.category }}</div>
+  <a href="{% url 'product' p.pk %}" style="color:inherit;font-weight:700;text-decoration:none">{{ p.name }}</a>
+  <div class="price">{{ p.price|floatformat:"0g" }} so‘m</div>
+  <div class="stock {% if not p.in_stock %}out{% elif p.is_low %}warn{% endif %}">{% if not p.in_stock %}Tugagan{% elif p.is_low %}Kam qoldi: {{ p.stock }} {{ p.unit }}{% else %}Omborda: {{ p.stock }} {{ p.unit }}{% endif %}</div>
+  <form method="post" action="{% url 'cart_add' p.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button class="btn" style="width:100%" {% if not p.in_stock %}disabled{% endif %}>{% if p.in_stock %}Savatchaga qo‘shish{% else %}Tugagan{% endif %}</button></form>
+</div>

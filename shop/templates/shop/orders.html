@@ -1,0 +1,5 @@
+{% extends "shop/base.html" %}
+{% block content %}
+<h1>Buyurtmalar tarixi</h1>
+{% for o in orders %}{% include "shop/_order.html" %}{% empty %}<div class="empty">Hali buyurtma bermagansiz. <a href="{% url 'catalog' %}">Katalogga o‘tish</a></div>{% endfor %}
+{% endblock %}

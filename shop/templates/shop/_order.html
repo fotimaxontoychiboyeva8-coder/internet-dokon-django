@@ -1,0 +1,5 @@
+<div class="panel" style="margin-bottom:12px">
+  <div style="display:flex;justify-content:space-between;font-weight:700"><a href="{% url 'order' o.pk %}">Buyurtma №{{ o.pk }}</a><span>{{ o.total|floatformat:"0g" }} so‘m</span></div>
+  <div class="note">{{ o.created_at|date:"d.m.Y H:i" }} · {{ o.customer_name }} · {{ o.phone }} · {{ o.address }} · {{ o.get_payment_display }}</div>
+  <div>Holati: <span class="status">{{ o.get_status_display }}</span></div>
+</div>

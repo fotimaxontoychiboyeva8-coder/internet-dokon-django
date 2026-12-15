@@ -1,0 +1,16 @@
+{% extends "shop/base.html" %}
+{% block title %}{{ p.name }}{% endblock %}
+{% block content %}
+<a href="{% url 'catalog' %}">← Katalogga qaytish</a>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:14px">
+  <div class="pic" style="font-size:120px">{% if p.image %}<img src="{{ p.image.url }}" alt="{{ p.name }}" style="height:260px">{% else %}{{ p.emoji }}{% endif %}</div>
+  <div>
+    <div class="cat">{{ p.category }}</div><h1>{{ p.name }}</h1>
+    <div class="price" style="font-size:26px">{{ p.price|floatformat:"0g" }} so‘m</div>
+    <p>{{ p.description|default:"Tavsif kiritilmagan."|linebreaksbr }}</p>
+    <div class="stock {% if not p.in_stock %}out{% elif p.is_low %}warn{% endif %}" style="margin-bottom:12px">{% if p.in_stock %}Omborda: {{ p.stock }} {{ p.unit }}{% else %}Tugagan{% endif %}</div>
+    <form method="post" action="{% url 'cart_add' p.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
+      <button class="btn" {% if not p.in_stock %}disabled{% endif %}>Savatchaga qo‘shish</button></form>
+  </div>
+</div>
+{% endblock %}
